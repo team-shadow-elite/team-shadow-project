@@ -4,6 +4,7 @@ import './App.css';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
   const [backendOnline, setBackendOnline] = useState(false);
   const [bins, setBins] = useState([]);
   const [priorityQueue, setPriorityQueue] = useState([]);
@@ -46,6 +47,13 @@ export default function App() {
       setBackendOnline(false);
     }
   }, [simBinId]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   useEffect(() => {
     fetchAll();
@@ -112,6 +120,8 @@ export default function App() {
         setActiveTab={setActiveTab}
         backendOnline={backendOnline}
         alertCount={alerts.length}
+        theme={theme}
+        toggleTheme={toggleTheme}
       />
 
       <main className="container">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function Navbar({ activeTab, setActiveTab, backendOnline, alertCount }) {
+export default function Navbar({ activeTab, setActiveTab, backendOnline, alertCount, theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
@@ -40,6 +40,13 @@ export default function Navbar({ activeTab, setActiveTab, backendOnline, alertCo
         </nav>
 
         <div className="nav-right">
+          <button
+            className="filter-btn"
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+          </button>
           <span className={`status-pill ${backendOnline ? 'online' : 'offline'}`}>
             <span className="dot" />
             {backendOnline ? 'Live' : 'Offline'}
